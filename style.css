@@ -106,3 +106,61 @@ body.portrait-mode{overflow:hidden!important}
 body.portrait-mode.lobby-mode .lobby-screen{display:none!important}
 body.landscape-mode .rotate-screen{display:none!important}
 body.landscape-mode.lobby-mode .lobby-screen{display:flex!important}
+
+
+/* Mobile landscape: fit the complete lobby inside the actually visible browser area. */
+body.lobby-mode,
+body.lobby-mode .app-shell,
+body.lobby-mode .main,
+body.lobby-mode #page-home,
+body.lobby-mode .lobby-screen{
+  height:var(--app-height,100dvh);
+  min-height:0;
+}
+body.lobby-mode .main{height:var(--app-height,100dvh)}
+body.lobby-mode .lobby-screen{
+  box-sizing:border-box;
+  padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));
+}
+@media (orientation:landscape) and (max-height:700px){
+  body.lobby-mode .lobby-screen{gap:6px;padding:7px 10px calc(7px + env(safe-area-inset-bottom,0px))}
+  body.lobby-mode .lobby-hud{height:clamp(32px,7.5dvh,42px)}
+  body.lobby-mode .lobby-main{gap:7px;grid-template-columns:clamp(48px,8vw,60px) minmax(0,1fr) clamp(145px,23vw,175px)}
+  body.lobby-mode .lobby-bottom{height:clamp(48px,11dvh,62px);gap:7px}
+  body.lobby-mode .rail-button{height:clamp(38px,8.8dvh,48px)}
+  body.lobby-mode .character-stage{border-radius:12px}
+  body.lobby-mode .character-aura{width:min(25vw,230px)}
+  body.lobby-mode .character-figure{transform:scale(.82)}
+  body.lobby-mode .character-name{font-size:clamp(17px,3vw,22px)}
+  body.lobby-mode .character-rarity{font-size:7px;padding:3px 7px}
+  body.lobby-mode .stage-side-note{bottom:7px;left:10px}
+  body.lobby-mode .stage-side-note b{font-size:12px}
+  body.lobby-mode .stage-side-note small{font-size:6px}
+}
+@media (orientation:landscape) and (max-height:500px){
+  body.lobby-mode .lobby-hud{height:29px}
+  body.lobby-mode .lobby-brand{font-size:14px}
+  body.lobby-mode .lobby-skull{width:24px;height:24px;font-size:14px}
+  body.lobby-mode .resource-pill{height:24px;min-width:58px;font-size:9px}
+  body.lobby-mode .treasure-pill{min-width:75px}
+  body.lobby-mode .lobby-avatar{width:24px;height:24px;font-size:14px}
+  body.lobby-mode .lobby-main{grid-template-columns:44px minmax(0,1fr) 132px;gap:5px}
+  body.lobby-mode .rail-button{height:34px}
+  body.lobby-mode .rail-button span{font-size:15px}
+  body.lobby-mode .rail-button small{font-size:5px}
+  body.lobby-mode .profile-card,body.lobby-mode .lobby-event{padding:6px}
+  body.lobby-mode .profile-name{font-size:20px}
+  body.lobby-mode .profile-link{padding:5px;font-size:7px}
+  body.lobby-mode .lobby-event{min-height:58px}
+  body.lobby-mode .lobby-event>b{font-size:12px}
+  body.lobby-mode .event-stamp{font-size:22px;top:12px}
+  body.lobby-mode .lobby-bottom{height:42px}
+  body.lobby-mode .bottom-feature{padding:4px 6px}
+  body.lobby-mode .bottom-feature-icon{font-size:17px}
+  body.lobby-mode .bottom-feature b{font-size:9px}
+  body.lobby-mode .mode-panel{padding:4px 6px}
+  body.lobby-mode .mode-choice{margin-top:1px}
+  body.lobby-mode .mode-choice b{font-size:8px}
+  body.lobby-mode .play-cta b{font-size:17px}
+  body.lobby-mode .play-cta small{font-size:5px}
+}
