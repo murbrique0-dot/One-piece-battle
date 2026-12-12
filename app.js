@@ -72,3 +72,33 @@ function selectCharacter(id){
   document.querySelectorAll(".roster-card").forEach(card=>card.classList.toggle("selected",card.dataset.character===id));
 }
 document.querySelectorAll(".roster-card[data-character]").forEach(card=>card.addEventListener("click",()=>selectCharacter(card.dataset.character)));
+
+
+// --- First playable arena prototype ---
+(()=>{
+ const canvas=document.getElementById("battle-canvas"); if(!canvas)return;
+ const ctx=canvas.getContext("2d");
+ const hpEl=document.getElementById("player-hp"), enemiesEl=document.getElementById("enemy-count"),scoreEl=document.getElementById("battle-score"),msg=document.getElementById("battle-message");
+ const keys={}; let player, bots, score, ended, attackFlash=0, moveTouch={};
+ const W=canvas.width,H=canvas.height;
+ function reset(){player={x:W/2,y:H/2,r:17,hp:100,dir:0,attack:0};bots=[{x:150,y:110,hp:45,r:16},{x:750,y:120,hp:45,r:16},{x:720,y:410,hp:45,r:16}];score=0;ended=false;attackFlash=0;msg.textContent="Utilise les flèches ou ZQSD / WASD. Sur mobile, utilise les boutons.";updateHud();}
+ function updateHud(){hpEl.textContent=player.hp;enemiesEl.textContent=bots.length;scoreEl.textContent=score;}
+ function attack(){if(ended||player.attack>0)return;player.attack=22;attackFlash=12;let hit=false;bots=bots.filter(b=>{const dx=b.x-player.x,dy=b.y-player.y,d=Math.hypot(dx,dy),ang=Math.atan2(dy,dx),diff=Math.atan2(Math.sin(ang-player.dir),Math.cos(ang-player.dir));if(d<105&&Math.abs(diff)<.9){b.hp-=28;hit=true;if(b.hp<=0){score+=10;return false;}}return true;});if(hit)msg.textContent="Bien joué ! Ton attaque a touché.";if(!bots.length){ended=true;msg.textContent="Victoire ! Tous les adversaires sont battus. Recommence pour rejouer.";}updateHud();}
+ function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle="#244b42";ctx.fillRect(0,0,W,H);ctx.strokeStyle="rgba(236,205,139,.14)";ctx.lineWidth=2;for(let x=20;x<W;x+=48){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}for(let y=20;y<H;y+=48){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+ ctx.fillStyle="#b98a54";[[100,100,90,42],[650,70,150,48],[100,380,130,55],[600,380,180,60]].forEach(v=>{ctx.fillRect(...v);ctx.fillStyle="#76543a";ctx.fillRect(v[0]+10,v[1]+8,15,15);ctx.fillStyle="#b98a54";});
+ ctx.fillStyle="#6a9b8a";ctx.fillRect(0,0,W,14);ctx.fillRect(0,H-14,W,14);ctx.fillRect(0,0,14,H);ctx.fillRect(W-14,0,14,H);
+ bots.forEach(b=>{ctx.fillStyle="#d66f57";ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fill();ctx.fillStyle="#271f20";ctx.fillRect(b.x-18,b.y-27,36,5);ctx.fillStyle="#e7c56c";ctx.fillRect(b.x-18,b.y-27,36*Math.max(0,b.hp/45),5);ctx.fillStyle="#fff1d6";ctx.font="17px sans-serif";ctx.fillText("☠",b.x-8,b.y+6);});
+ if(attackFlash>0){ctx.strokeStyle="#f4c35e";ctx.lineWidth=7;ctx.beginPath();ctx.arc(player.x,player.y,76,-.8,.8);ctx.stroke();attackFlash--;}
+ ctx.save();ctx.translate(player.x,player.y);ctx.rotate(player.dir);ctx.fillStyle="#eab85e";ctx.beginPath();ctx.arc(0,0,player.r,0,Math.PI*2);ctx.fill();ctx.fillStyle="#5d3927";ctx.fillRect(-10,-20,20,8);ctx.fillStyle="#fff0ce";ctx.font="18px sans-serif";ctx.fillText("👒",-14,7);ctx.restore();
+ if(ended){ctx.fillStyle="rgba(8,17,21,.55)";ctx.fillRect(0,0,W,H);ctx.fillStyle="#fff1d6";ctx.font="bold 38px sans-serif";ctx.textAlign="center";ctx.fillText("VICTOIRE !",W/2,H/2);ctx.textAlign="start";}
+ }
+ function tick(){if(!ended){let dx=0,dy=0;if(keys.ArrowUp||keys.w||keys.z||moveTouch.up)dy--;if(keys.ArrowDown||keys.s||moveTouch.down)dy++;if(keys.ArrowLeft||keys.a||keys.q||moveTouch.left)dx--;if(keys.ArrowRight||keys.d||moveTouch.right)dx++;if(dx||dy){const l=Math.hypot(dx,dy);dx/=l;dy/=l;player.x=Math.max(35,Math.min(W-35,player.x+dx*3.2));player.y=Math.max(35,Math.min(H-35,player.y+dy*3.2));player.dir=Math.atan2(dy,dx);}
+ bots.forEach(b=>{const dx=player.x-b.x,dy=player.y-b.y,d=Math.hypot(dx,dy);if(d>27){b.x+=dx/d*.75;b.y+=dy/d*.75;}else if(Math.random()<.025){player.hp=Math.max(0,player.hp-5);updateHud();if(!player.hp){ended=true;msg.textContent="Tu as été vaincu. Appuie sur Recommencer.";}}});if(player.attack>0)player.attack--;}
+ draw();requestAnimationFrame(tick);}
+ document.addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();keys[e.key]=true;if(e.key===" " )attack();});
+ document.addEventListener("keyup",e=>keys[e.key]=false);
+ document.getElementById("attack-button").addEventListener("click",attack);
+ document.getElementById("restart-battle").addEventListener("click",reset);
+ document.querySelectorAll("[data-move]").forEach(b=>{const k=b.dataset.move;b.addEventListener("pointerdown",e=>{e.preventDefault();moveTouch[k]=true;});["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>moveTouch[k]=false));});
+ reset();tick();
+})();
