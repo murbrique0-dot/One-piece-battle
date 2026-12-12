@@ -255,3 +255,10 @@ body.lobby-mode .lobby-screen{
   body.virtual-landscape .play-cta b{font-size:16px!important}
   body.virtual-landscape .play-cta small{font-size:5px!important}
 }
+
+
+/* Install-to-home-screen control, shown only when the browser offers installation. */
+.install-app-toggle{width:34px;height:32px;flex:none;border:1px solid rgba(243,189,85,.55);border-radius:8px;background:rgba(5,20,29,.78);color:#f7d58d;font-size:25px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.install-app-toggle[hidden]{display:none!important}
+@media(max-width:850px) and (orientation:landscape){.install-app-toggle{width:28px;height:26px;font-size:20px}}
+@media(max-height:500px) and (orientation:landscape){.install-app-toggle{width:24px;height:23px;font-size:17px}}
