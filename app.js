@@ -167,3 +167,22 @@ document.querySelectorAll(".roster-card[data-character]").forEach(card=>card.add
   document.addEventListener("fullscreenchange",sync);
   sync();
 })();
+
+
+/* When the phone is held upright, display the game rotated sideways. */
+(()=>{
+  const updateVirtualOrientation=()=>{
+    const small=Math.max(window.innerWidth,window.innerHeight)<=1100;
+    const portrait=window.innerHeight>window.innerWidth;
+    const active=small&&portrait;
+    document.body.classList.toggle("virtual-landscape",active);
+    document.body.classList.toggle("portrait-mode",active);
+    document.body.classList.toggle("landscape-mode",small&&!portrait);
+    const h=window.visualViewport?.height||window.innerHeight;
+    document.documentElement.style.setProperty("--virtual-landscape-height",h+"px");
+  };
+  updateVirtualOrientation();
+  window.addEventListener("resize",updateVirtualOrientation,{passive:true});
+  window.addEventListener("orientationchange",()=>requestAnimationFrame(updateVirtualOrientation),{passive:true});
+  window.visualViewport?.addEventListener("resize",updateVirtualOrientation,{passive:true});
+})();
