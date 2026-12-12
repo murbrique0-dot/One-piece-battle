@@ -186,3 +186,32 @@ document.querySelectorAll(".roster-card[data-character]").forEach(card=>card.add
   window.addEventListener("orientationchange",()=>requestAnimationFrame(updateVirtualOrientation),{passive:true});
   window.visualViewport?.addEventListener("resize",updateVirtualOrientation,{passive:true});
 })();
+
+
+/* Installable app support: prompt installation and cache the game shell. */
+(()=>{
+  let installPrompt=null;
+  const installButton=document.getElementById("install-app-toggle");
+  const standalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+  if(installButton){
+    if(standalone){installButton.hidden=true;}
+    window.addEventListener("beforeinstallprompt",event=>{
+      event.preventDefault();
+      installPrompt=event;
+      installButton.hidden=false;
+    });
+    installButton.addEventListener("click",async()=>{
+      if(!installPrompt)return;
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt=null;
+      installButton.hidden=true;
+    });
+    window.addEventListener("appinstalled",()=>{installButton.hidden=true;});
+  }
+  if("serviceWorker" in navigator){
+    window.addEventListener("load",()=>{
+      navigator.serviceWorker.register("./sw.js").catch(()=>{});
+    });
+  }
+})();
