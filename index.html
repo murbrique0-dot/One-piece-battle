@@ -56,10 +56,32 @@
       </section>
 
       <section class="page" id="page-characters">
-        <div class="page-heading"><div class="eyebrow">TON ÉQUIPAGE</div><h1>PERSONNAGES</h1><p class="muted">Découvre tes combattants et fais-les progresser.</p></div>
-        <div class="character-detail"><div class="character-large">👒</div><div class="character-info"><span class="tag">BASIQUE · DISPONIBLE</span><h2>MONKEY D. LUFFY</h2><p>Le capitaine au chapeau de paille.</p><div class="progress-label"><span>NIVEAU 1</span><span>0 / 10 niveaux</span></div><div class="progress-track"><i style="width:10%"></i></div><div class="upgrade-cost"><span>Prochaine amélioration</span><b>10 lingots + 10 points de pouvoir</b></div><button class="button button-gold" disabled>AMÉLIORER — BIENTÔT</button></div></div>
-        <div class="section-heading"><div><div class="eyebrow">COLLECTION</div><h3>TON ÉQUIPAGE</h3></div><span class="muted">1 personnage débloqué</span></div>
-        <div class="roster-grid"><div class="roster-card selected"><div>👒</div><b>LUFFY</b><small>BASIQUE · NIVEAU 1</small></div><div class="roster-card locked"><div>🎯</div><b>USOPP</b><small>RARE · VERROUILLÉ</small></div><div class="roster-card locked"><div>🦌</div><b>CHOPPER</b><small>RARE · VERROUILLÉ</small></div><div class="roster-card locked"><div>⚔️</div><b>ZORO</b><small>MYTHIQUE · VERROUILLÉ</small></div></div>
+        <div class="page-heading"><div class="eyebrow">TON ÉQUIPAGE</div><h1>PERSONNAGES</h1><p class="muted">Consulte les niveaux et les trésors de tes personnages, et découvre ceux qu'il te reste à débloquer.</p></div>
+        <div class="collection-summary">
+          <div><small>PERSONNAGES DÉBLOQUÉS</small><b id="owned-count">1 / 5</b></div>
+          <div><small>TRÉSORS DE L'ÉQUIPAGE</small><b id="crew-treasures">0</b></div>
+          <div><small>À DÉBLOQUER</small><b id="locked-count">4</b></div>
+        </div>
+        <div class="character-detail" id="character-detail">
+          <div class="character-large" id="detail-avatar">👒</div>
+          <div class="character-info">
+            <span class="tag" id="detail-rarity">BASIQUE · DÉBLOQUÉ</span>
+            <h2 id="detail-name">MONKEY D. LUFFY</h2>
+            <p id="detail-description">Le capitaine au chapeau de paille.</p>
+            <div class="detail-metrics"><div><small>NIVEAU</small><b id="detail-level">1 / 10</b></div><div><small>TRÉSORS PERSONNELS</small><b id="detail-treasures">0</b></div><div><small>STATUT</small><b id="detail-status">DÉBLOQUÉ</b></div></div>
+            <div class="progress-label"><span>PROGRESSION</span><span id="detail-progress-label">NIVEAU 1 SUR 10</span></div><div class="progress-track"><i id="detail-progress" style="width:10%"></i></div>
+            <div class="upgrade-cost" id="detail-upgrade"><span>Prochaine amélioration</span><b>10 lingots + 10 points de pouvoir</b></div>
+          </div>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">COLLECTION COMPLÈTE</div><h3>CHOISIS UN PERSONNAGE</h3></div><span class="muted">Appuie sur une carte pour voir ses informations</span></div>
+        <div class="roster-grid" id="roster-grid">
+          <button class="roster-card selected" data-character="luffy"><div>👒</div><b>LUFFY</b><small>BASIQUE · NIVEAU 1</small><span class="card-treasure">0 trésor</span></button>
+          <button class="roster-card locked" data-character="usopp"><div>🎯</div><b>USOPP</b><small>RARE · À DÉBLOQUER</small><span class="card-treasure">Verrouillé</span></button>
+          <button class="roster-card locked" data-character="chopper"><div>🦌</div><b>CHOPPER</b><small>RARE · À DÉBLOQUER</small><span class="card-treasure">Verrouillé</span></button>
+          <button class="roster-card locked" data-character="nami"><div>🍊</div><b>NAMI</b><small>RARE · À DÉBLOQUER</small><span class="card-treasure">Verrouillé</span></button>
+          <button class="roster-card locked" data-character="zoro"><div>⚔️</div><b>ZORO</b><small>MYTHIQUE · À DÉBLOQUER</small><span class="card-treasure">Verrouillé</span></button>
+          <button class="roster-card locked" data-character="sanji"><div>🍳</div><b>SANJI</b><small>MYTHIQUE · À DÉBLOQUER</small><span class="card-treasure">Verrouillé</span></button>
+        </div>
       </section>
 
       <section class="page" id="page-chests">
