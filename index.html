@@ -26,6 +26,7 @@
       <div class="season-tag"><span class="pulse"></span> SAISON 01 <small>— EAST BLUE</small></div>
       <nav class="nav">
         <button class="nav-item active" data-page="home"><span>⌂</span> Accueil</button>
+        <button class="nav-item" data-page="battle"><span>⚔</span> Combat</button>
         <button class="nav-item" data-page="characters"><span>♟</span> Personnages</button>
         <button class="nav-item" data-page="chests"><span>▣</span> Coffres</button>
         <button class="nav-item" data-page="pass"><span>⚑</span> Pass trésor</button>
@@ -39,7 +40,7 @@
       <section class="page active" id="page-home">
         <div class="welcome-row"><div><div class="eyebrow">LE GRAND LARGE T'ATTEND</div><h1>À L'ABORDAGE<span> !</span></h1><p class="muted">Choisis ton personnage et pars à la conquête des trésors.</p></div><div class="season-card"><span>SAISON EN COURS</span><b>EAST BLUE</b><small>Une nouvelle aventure commence</small></div></div>
         <div class="hero-panel">
-          <div class="hero-copy"><div class="tag">TON PERSONNAGE</div><h2>MONKEY D.<br><em>LUFFY</em></h2><p>Le futur roi des pirates. Aucun océan ne lui fait peur !</p><div class="hero-stats"><div><small>RARETÉ</small><b class="rarity-basic">BASIQUE</b></div><div><small>NIVEAU</small><b>1 <i>/ 10</i></b></div><div><small>TRÉSORS</small><b>0</b></div></div><button class="button button-light" data-go="characters">VOIR LE PERSONNAGE <span>→</span></button></div>
+          <div class="hero-copy"><div class="tag">TON PERSONNAGE</div><h2>MONKEY D.<br><em>LUFFY</em></h2><p>Le futur roi des pirates. Aucun océan ne lui fait peur !</p><div class="hero-stats"><div><small>RARETÉ</small><b class="rarity-basic">BASIQUE</b></div><div><small>NIVEAU</small><b>1 <i>/ 10</i></b></div><div><small>TRÉSORS</small><b>0</b></div></div><button class="button button-light" data-go="characters">VOIR LE PERSONNAGE <span>→</span></button><button class="button button-gold" data-go="battle" style="margin-left:8px">JOUER →</button></div>
           <div class="hero-art"><div class="sun-disc"></div><div class="character-emoji">👒</div><div class="wanted-stamp">WANTED<br><strong>LUFFY</strong><small>0 BERRYS</small></div><div class="spark spark-one">✦</div><div class="spark spark-two">✧</div></div>
           <div class="hero-number">01</div>
         </div>
@@ -53,6 +54,14 @@
           <article class="feature-card chest-feature"><div><div class="eyebrow">SURPRISE DU JOUR</div><h3>UN TRÉSOR<br>À DÉCOUVRIR</h3><p>Quatre tapes. Une chance de trouver plus rare !</p><button class="button button-gold" data-go="chests">OUVRIR LE COFFRE →</button></div><div class="feature-chest">🧰</div></article>
           <article class="feature-card pass-feature"><div><div class="eyebrow">SAISON 01</div><h3>PASS<br>TRÉSOR</h3><p>42 étapes de récompenses sur chaque parcours.</p><button class="button button-outline" data-go="pass">DÉCOUVRIR →</button></div><div class="pass-emblem">⚑</div></article>
         </div>
+      </section>
+
+      <section class="page" id="page-battle">
+        <div class="page-heading"><div class="eyebrow">PREMIÈRE VERSION JOUABLE</div><h1>COMBAT SUR L’ÎLE</h1><p class="muted">Déplace Luffy, évite les adversaires et utilise ton attaque. Démo locale contre des bots.</p></div>
+        <div class="battle-hud"><span>❤️ VIE <b id="player-hp">100</b></span><span>⚔️ ADVERSAIRES <b id="enemy-count">3</b></span><span>🏴‍☠️ TRÉSORS <b id="battle-score">0</b></span></div>
+        <div class="arena-wrap"><canvas id="battle-canvas" width="900" height="520" aria-label="Arène de combat en 2D"></canvas></div>
+        <div class="battle-controls"><div class="move-pad"><button data-move="up">▲</button><div><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div></div><button class="button button-gold attack-button" id="attack-button">ATTAQUER</button><button class="button button-outline" id="restart-battle">RECOMMENCER</button></div>
+        <p class="demo-note" id="battle-message" aria-live="polite">Utilise les flèches ou ZQSD / WASD. Sur mobile, utilise les boutons.</p>
       </section>
 
       <section class="page" id="page-characters">
