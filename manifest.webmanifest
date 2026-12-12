@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "name": "One Piece Battle",
+  "short_name": "OP Battle",
+  "description": "Ton aventure One Piece Battle.",
+  "start_url": "./?source=installed",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "any",
+  "background_color": "#101820",
+  "theme_color": "#101820",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
