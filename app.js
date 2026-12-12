@@ -128,3 +128,17 @@ document.querySelectorAll(".roster-card[data-character]").forEach(card=>card.add
     screen.orientation.addEventListener("change", updateOrientation);
   }
 })();
+
+
+/* Keep the full-screen lobby fitted to the visible viewport (mobile browser bars included). */
+(()=>{
+  const setAppHeight=()=>{
+    const height=window.visualViewport?.height||window.innerHeight;
+    document.documentElement.style.setProperty("--app-height",height+"px");
+  };
+  setAppHeight();
+  window.addEventListener("resize",setAppHeight,{passive:true});
+  window.addEventListener("orientationchange",()=>requestAnimationFrame(setAppHeight),{passive:true});
+  window.visualViewport?.addEventListener("resize",setAppHeight,{passive:true});
+  window.visualViewport?.addEventListener("scroll",setAppHeight,{passive:true});
+})();
