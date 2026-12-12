@@ -164,3 +164,10 @@ body.lobby-mode .lobby-screen{
   body.lobby-mode .play-cta b{font-size:17px}
   body.lobby-mode .play-cta small{font-size:5px}
 }
+
+
+/* Immersive fullscreen control, styled to stay compact in the lobby HUD. */
+.fullscreen-toggle{width:36px;height:34px;flex:none;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:rgba(5,20,29,.72);color:#f7d58d;font-size:23px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.fullscreen-toggle:active{transform:scale(.94);background:#eebd5e;color:#302619}
+@media(max-width:850px) and (orientation:landscape){.fullscreen-toggle{width:29px;height:27px;font-size:19px}}
+@media(max-height:500px) and (orientation:landscape){.fullscreen-toggle{width:25px;height:24px;font-size:17px}}
