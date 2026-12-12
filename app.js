@@ -102,3 +102,6 @@ document.querySelectorAll(".roster-card[data-character]").forEach(card=>card.add
  document.querySelectorAll("[data-move]").forEach(b=>{const k=b.dataset.move;b.addEventListener("pointerdown",e=>{e.preventDefault();moveTouch[k]=true;});["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>moveTouch[k]=false));});
  reset();tick();
 })();
+\n
+/* Launch screen: short branded loading before entering the lobby. */
+(()=>{const loader=document.getElementById("game-loader");if(!loader)return;const finish=()=>loader.classList.add("done");window.addEventListener("load",()=>setTimeout(finish,1450),{once:true});setTimeout(finish,2600);})();
