@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <title>One Piece Battle — Grand Line</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sea-glow"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="One Piece Battle accueil"><span class="brand-mark">☠</span><span>ONE PIECE <b>BATTLE</b></span></a>
+    <div class="account">
+      <div class="wallet"><span class="coin gem">◆</span><strong id="gem-count">120</strong></div>
+      <div class="wallet"><span class="coin gold">▰</span><strong id="gold-count">2 450</strong></div>
+      <div class="avatar">👒</div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="season-tag"><span class="pulse"></span> SAISON 01 <small>— EAST BLUE</small></div>
+      <nav class="nav">
+        <button class="nav-item active" data-page="home"><span>⌂</span> Accueil</button>
+        <button class="nav-item" data-page="characters"><span>♟</span> Personnages</button>
+        <button class="nav-item" data-page="chests"><span>▣</span> Coffres</button>
+        <button class="nav-item" data-page="pass"><span>⚑</span> Pass trésor</button>
+        <button class="nav-item" data-page="ranking"><span>♜</span> Classement</button>
+        <button class="nav-item" data-page="quests"><span>✦</span> Quêtes</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="mini-flag">⚓</div><div><b>CAP SUR GRAND LINE</b><small>Ton aventure commence ici.</small></div></div>
+    </aside>
+
+    <main class="main">
+      <section class="page active" id="page-home">
+        <div class="welcome-row"><div><div class="eyebrow">LE GRAND LARGE T'ATTEND</div><h1>À L'ABORDAGE<span> !</span></h1><p class="muted">Choisis ton personnage et pars à la conquête des trésors.</p></div><div class="season-card"><span>SAISON EN COURS</span><b>EAST BLUE</b><small>Une nouvelle aventure commence</small></div></div>
+        <div class="hero-panel">
+          <div class="hero-copy"><div class="tag">TON PERSONNAGE</div><h2>MONKEY D.<br><em>LUFFY</em></h2><p>Le futur roi des pirates. Aucun océan ne lui fait peur !</p><div class="hero-stats"><div><small>RARETÉ</small><b class="rarity-basic">BASIQUE</b></div><div><small>NIVEAU</small><b>1 <i>/ 10</i></b></div><div><small>TRÉSORS</small><b>0</b></div></div><button class="button button-light" data-go="characters">VOIR LE PERSONNAGE <span>→</span></button></div>
+          <div class="hero-art"><div class="sun-disc"></div><div class="character-emoji">👒</div><div class="wanted-stamp">WANTED<br><strong>LUFFY</strong><small>0 BERRYS</small></div><div class="spark spark-one">✦</div><div class="spark spark-two">✧</div></div>
+          <div class="hero-number">01</div>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">TON PARCOURS</div><h3>TABLEAU DE BORD</h3></div><span class="live-pill"><i></i> EN LIGNE — DÉMO</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon treasure">♜</div><div><small>TRÉSORS TOTAUX</small><b>0</b><span>Ta réputation grandit</span></div></article>
+          <article class="stat-card"><div class="stat-icon chest">▣</div><div><small>COFFRES À OUVRIR</small><b>1</b><span>Un cadeau t'attend</span></div></article>
+          <article class="stat-card"><div class="stat-icon crew">♟</div><div><small>PERSONNAGES</small><b>1 <i>/ —</i></b><span>Complète ta collection</span></div></article>
+        </div>
+        <div class="bottom-grid">
+          <article class="feature-card chest-feature"><div><div class="eyebrow">SURPRISE DU JOUR</div><h3>UN TRÉSOR<br>À DÉCOUVRIR</h3><p>Quatre tapes. Une chance de trouver plus rare !</p><button class="button button-gold" data-go="chests">OUVRIR LE COFFRE →</button></div><div class="feature-chest">🧰</div></article>
+          <article class="feature-card pass-feature"><div><div class="eyebrow">SAISON 01</div><h3>PASS<br>TRÉSOR</h3><p>42 étapes de récompenses sur chaque parcours.</p><button class="button button-outline" data-go="pass">DÉCOUVRIR →</button></div><div class="pass-emblem">⚑</div></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-characters">
+        <div class="page-heading"><div class="eyebrow">TON ÉQUIPAGE</div><h1>PERSONNAGES</h1><p class="muted">Découvre tes combattants et fais-les progresser.</p></div>
+        <div class="character-detail"><div class="character-large">👒</div><div class="character-info"><span class="tag">BASIQUE · DISPONIBLE</span><h2>MONKEY D. LUFFY</h2><p>Le capitaine au chapeau de paille.</p><div class="progress-label"><span>NIVEAU 1</span><span>0 / 10 niveaux</span></div><div class="progress-track"><i style="width:10%"></i></div><div class="upgrade-cost"><span>Prochaine amélioration</span><b>10 lingots + 10 points de pouvoir</b></div><button class="button button-gold" disabled>AMÉLIORER — BIENTÔT</button></div></div>
+        <div class="section-heading"><div><div class="eyebrow">COLLECTION</div><h3>TON ÉQUIPAGE</h3></div><span class="muted">1 personnage débloqué</span></div>
+        <div class="roster-grid"><div class="roster-card selected"><div>👒</div><b>LUFFY</b><small>BASIQUE · NIVEAU 1</small></div><div class="roster-card locked"><div>🎯</div><b>USOPP</b><small>RARE · VERROUILLÉ</small></div><div class="roster-card locked"><div>🦌</div><b>CHOPPER</b><small>RARE · VERROUILLÉ</small></div><div class="roster-card locked"><div>⚔️</div><b>ZORO</b><small>MYTHIQUE · VERROUILLÉ</small></div></div>
+      </section>
+
+      <section class="page" id="page-chests">
+        <div class="page-heading"><div class="eyebrow">TRÉSORS DE GRAND LINE</div><h1>OUVRIR UN COFFRE</h1><p class="muted">Tape quatre fois sur le coffre. À chaque tape, il peut révéler une rareté supérieure.</p></div>
+        <div class="chest-layout">
+          <div class="chest-stage"><div class="chest-rays"></div><div class="chest-big" id="chest-visual">🧰</div><div class="chest-name" id="chest-name">COFFRE BASIQUE</div><div class="tap-count" id="tap-count">0 <span>/ 4 TAPES</span></div><div class="tap-dots"><i></i><i></i><i></i><i></i></div><button class="button button-gold tap-button" id="tap-chest">TAPER SUR LE COFFRE</button><button class="reset-button" id="reset-chest">Recommencer</button><div class="result-message" id="chest-result" aria-live="polite"></div></div>
+          <aside class="odds-card"><div class="eyebrow">TAUX DE RARETÉ</div><h3>LES TRÉSORS</h3><p>Probabilités de référence pour la rareté finale.</p><div class="odds-row"><span class="rarity-dot basic"></span><b>Basique</b><strong>50 %</strong></div><div class="odds-row"><span class="rarity-dot rare"></span><b>Rare</b><strong>28 %</strong></div><div class="odds-row"><span class="rarity-dot epic"></span><b>Épique</b><strong>15 %</strong></div><div class="odds-row"><span class="rarity-dot mythic"></span><b>Mythique</b><strong>5 %</strong></div><div class="odds-row"><span class="rarity-dot legendary"></span><b>Légendaire</b><strong>2 %</strong></div><div class="odds-note">Les coffres plus rares donnent de meilleures récompenses et peuvent contenir davantage de lots.</div></aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-pass">
+        <div class="page-heading"><div class="eyebrow">SAISON 01 · EAST BLUE</div><h1>PASS TRÉSOR</h1><p class="muted">Deux parcours, 42 étapes chacun. Avance en jouant.</p></div>
+        <div class="pass-banner"><div><span class="tag">SAISON 01</span><h2>LE TRÉSOR<br>DE EAST BLUE</h2><p>Récolte des récompenses tout au long de ton aventure.</p></div><div class="pass-flag">⚑</div></div>
+        <div class="pass-tracks"><div class="track-head"><h3>PARCOURS PAYANT</h3><span>140 ◆</span></div><div class="reward-track paid"><div>▰<small>LINGOTS</small></div><div>✦<small>GEMMES</small></div><div>▣<small>COFFRE</small></div><div>⚡<small>POUVOIR</small></div><div>🏴‍☠️<small>PERSONNAGE</small></div><div>★<small>TRÉSOR FINAL</small></div></div><div class="track-head"><h3>PARCOURS GRATUIT</h3><span class="free-label">GRATUIT</span></div><div class="reward-track"><div>▰<small>LINGOTS</small></div><div>✦<small>GEMMES</small></div><div>▣<small>COFFRE</small></div><div>⚡<small>POUVOIR</small></div><div>🎯<small>USOPP</small></div><div>★<small>TRÉSOR FINAL</small></div></div></div>
+        <p class="demo-note">Aperçu de l'interface : les 42 récompenses détaillées seront ajoutées dans une prochaine étape.</p>
+      </section>
+
+      <section class="page" id="page-ranking">
+        <div class="page-heading"><div class="eyebrow">LES PIRATES LES PLUS CÉLÈBRES</div><h1>CLASSEMENT</h1><p class="muted">Compare les trésors récoltés par les équipages.</p></div><div class="empty-panel"><div>🏴‍☠️</div><h2>LE CLASSEMENT ARRIVE</h2><p>Les premiers résultats apparaîtront quand les combats seront disponibles.</p></div>
+      </section>
+      <section class="page" id="page-quests">
+        <div class="page-heading"><div class="eyebrow">TES MISSIONS</div><h1>QUÊTES</h1><p class="muted">Prépare-toi pour tes prochains défis.</p></div><div class="empty-panel"><div>🗺️</div><h2>LES QUÊTES ARRIVENT BIENTÔT</h2><p>Les missions quotidiennes et les événements seront affichés ici.</p></div>
+      </section>
+      <footer>ONE PIECE BATTLE <span>·</span> PROTOTYPE D'INTERFACE — VERSION 0.1</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
