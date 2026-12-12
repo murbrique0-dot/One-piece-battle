@@ -171,3 +171,37 @@ body.lobby-mode .lobby-screen{
 .fullscreen-toggle:active{transform:scale(.94);background:#eebd5e;color:#302619}
 @media(max-width:850px) and (orientation:landscape){.fullscreen-toggle{width:29px;height:27px;font-size:19px}}
 @media(max-height:500px) and (orientation:landscape){.fullscreen-toggle{width:25px;height:24px;font-size:17px}}
+
+
+/* Compact landscape layout: keep every lobby section inside short phone screens. */
+@media (orientation:landscape) and (max-height:700px){
+  body.lobby-mode{overflow:hidden}
+  body.lobby-mode .app-shell,
+  body.lobby-mode .main,
+  body.lobby-mode #page-home{height:var(--app-height,100dvh)!important;min-height:0!important;overflow:hidden}
+  body.lobby-mode .lobby-screen{
+    height:var(--app-height,100dvh)!important;min-height:0!important;max-height:var(--app-height,100dvh);
+    box-sizing:border-box;overflow:hidden;gap:4px;padding:5px 8px 5px;
+  }
+  body.lobby-mode .lobby-hud{height:clamp(27px,6dvh,36px);min-height:0}
+  body.lobby-mode .lobby-main{flex:1 1 0;min-height:0;gap:5px;grid-template-columns:clamp(42px,6vw,54px) minmax(0,1fr) clamp(128px,19vw,158px)}
+  body.lobby-mode .lobby-bottom{flex:0 0 clamp(38px,8dvh,48px);height:clamp(38px,8dvh,48px);min-height:0;gap:5px}
+  body.lobby-mode .rail-button{height:clamp(32px,7dvh,42px);min-height:0}
+  body.lobby-mode .profile-card,body.lobby-mode .lobby-event{padding:5px;min-height:0}
+  body.lobby-mode .profile-name{font-size:clamp(15px,2.5vw,19px);margin:2px 0}
+  body.lobby-mode .profile-link{margin-top:4px;padding:4px;font-size:7px}
+  body.lobby-mode .lobby-event>b{font-size:11px;margin:2px 0}
+  body.lobby-mode .lobby-event small{font-size:7px}
+  body.lobby-mode .event-stamp{font-size:20px;top:8px}
+  body.lobby-mode .bottom-feature{padding:3px 6px;gap:4px;min-width:0}
+  body.lobby-mode .bottom-feature-icon{font-size:16px}
+  body.lobby-mode .bottom-feature b{font-size:9px}
+  body.lobby-mode .bottom-feature small{font-size:6px}
+  body.lobby-mode .mode-panel{padding:3px 5px;min-width:0}
+  body.lobby-mode .mode-choice{margin-top:0}
+  body.lobby-mode .mode-choice b{font-size:8px}
+  body.lobby-mode .mode-choice>span{font-size:14px}
+  body.lobby-mode .play-cta{padding:3px 6px;gap:4px;min-width:0}
+  body.lobby-mode .play-cta b{font-size:clamp(13px,2vw,18px)}
+  body.lobby-mode .play-cta small{font-size:5px}
+}
