@@ -205,3 +205,53 @@ body.lobby-mode .lobby-screen{
   body.lobby-mode .play-cta b{font-size:clamp(13px,2vw,18px)}
   body.lobby-mode .play-cta small{font-size:5px}
 }
+
+
+/* Portrait-held play: rotate the complete game canvas into landscape without
+   asking the player to physically turn the phone. */
+@media (max-width:760px) and (orientation:portrait){
+  html:has(body.virtual-landscape){overflow:hidden!important}
+  body.virtual-landscape{
+    position:fixed!important;left:0!important;top:0!important;
+    width:100dvh!important;height:100vw!important;
+    min-height:0!important;max-height:100vw!important;
+    overflow:hidden!important;transform-origin:top left!important;
+    transform:rotate(90deg) translateY(-100%)!important;
+  }
+  body.virtual-landscape .rotate-screen{display:none!important}
+  body.virtual-landscape .topbar{height:42px!important;padding:0 10px!important}
+  body.virtual-landscape .brand{font-size:14px!important}
+  body.virtual-landscape .brand-mark{width:26px!important;height:26px!important}
+  body.virtual-landscape .wallet{height:25px!important}
+  body.virtual-landscape .avatar{width:26px!important;height:26px!important}
+  body.virtual-landscape .app-shell{height:calc(100% - 42px)!important;min-height:0!important;overflow:hidden!important}
+  body.virtual-landscape .sidebar{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;height:39px!important;min-height:0!important;padding:2px 6px!important;z-index:30!important}
+  body.virtual-landscape .season-tag,body.virtual-landscape .sidebar-bottom{display:none!important}
+  body.virtual-landscape .nav{display:flex!important;justify-content:center!important;gap:4px!important;height:100%!important}
+  body.virtual-landscape .nav-item{flex:1!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;padding:2px!important;font-size:9px!important}
+  body.virtual-landscape .nav-item span{font-size:14px!important;width:auto!important}
+  body.virtual-landscape .main{height:100%!important;min-height:0!important;padding:0 8px 41px!important;overflow:hidden!important}
+  body.virtual-landscape #page-home{height:100%!important;min-height:0!important;margin:0!important;overflow:hidden!important}
+  body.virtual-landscape .lobby-screen{display:flex!important;height:100%!important;min-height:0!important;max-height:100%!important;box-sizing:border-box!important;overflow:hidden!important;gap:4px!important;padding:5px 7px!important}
+  body.virtual-landscape .lobby-hud{height:29px!important;flex:none!important}
+  body.virtual-landscape .lobby-main{flex:1 1 0!important;min-height:0!important;gap:5px!important;grid-template-columns:44px minmax(0,1fr) 132px!important}
+  body.virtual-landscape .lobby-bottom{height:42px!important;flex:0 0 42px!important;min-height:0!important;gap:5px!important}
+  body.virtual-landscape .rail-button{height:34px!important}
+  body.virtual-landscape .profile-card,body.virtual-landscape .lobby-event{padding:5px!important;min-height:0!important}
+  body.virtual-landscape .profile-name{font-size:18px!important;margin:2px 0!important}
+  body.virtual-landscape .profile-link{margin-top:4px!important;padding:4px!important;font-size:7px!important}
+  body.virtual-landscape .lobby-event>b{font-size:11px!important;margin:2px 0!important}
+  body.virtual-landscape .lobby-event small{font-size:7px!important}
+  body.virtual-landscape .event-stamp{font-size:20px!important;top:8px!important}
+  body.virtual-landscape .bottom-feature{padding:3px 5px!important;gap:4px!important;min-width:0!important}
+  body.virtual-landscape .bottom-feature-icon{font-size:16px!important}
+  body.virtual-landscape .bottom-feature b{font-size:9px!important}
+  body.virtual-landscape .bottom-feature small{font-size:6px!important}
+  body.virtual-landscape .mode-panel{padding:3px 5px!important;min-width:0!important}
+  body.virtual-landscape .mode-choice{margin-top:0!important}
+  body.virtual-landscape .mode-choice b{font-size:8px!important}
+  body.virtual-landscape .mode-choice>span{font-size:14px!important}
+  body.virtual-landscape .play-cta{padding:3px 6px!important;gap:4px!important;min-width:0!important}
+  body.virtual-landscape .play-cta b{font-size:16px!important}
+  body.virtual-landscape .play-cta small{font-size:5px!important}
+}
