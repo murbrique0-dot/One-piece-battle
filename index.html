@@ -51,13 +51,53 @@
     <main class="main">
       <section class="page active" id="page-home">
         <div class="lobby-screen">
-          <div class="lobby-topline"><span class="lobby-season">☀ SAISON 01 · EAST BLUE</span><span class="lobby-online"><i></i> PRÊT À PARTIR</span></div>
-          <div class="lobby-stage">
-            <div class="lobby-profile"><small>TON PERSONNAGE</small><h1>MONKEY D.<br><b>LUFFY</b></h1><span class="lobby-rarity">PERSONNAGE · BASIQUE</span><div class="lobby-level">NIVEAU <b>1</b> <span>/ 10</span></div><div class="lobby-xp"><i></i></div><div class="lobby-treasure">🏴‍☠️ <b>0</b> TRÉSOR</div></div>
-            <div class="lobby-character"><div class="lobby-sun"></div><div class="lobby-character-emoji">👒</div><div class="lobby-nameplate">CAPITAINE AU CHAPEAU DE PAILLE</div></div>
-            <div class="lobby-actions"><button class="lobby-play" type="button" disabled><span>▶</span><b>JOUER</b><small>BIENTÔT DISPONIBLE</small></button><button data-go="characters">♟ PERSONNAGES</button><button data-go="chests">▣ COFFRES</button><button data-go="pass">⚑ PASS TRÉSOR</button></div>
+          <div class="lobby-hud">
+            <div class="lobby-brand"><span class="lobby-skull">☠</span><span>ONE PIECE <b>BATTLE</b></span></div>
+            <div class="lobby-resources">
+              <div class="resource-pill"><span>💎</span><b id="gem-count-lobby">120</b><i>+</i></div>
+              <div class="resource-pill"><span>🪙</span><b id="gold-count-lobby">2 450</b><i>+</i></div>
+              <div class="resource-pill treasure-pill"><span>🏴‍☠️</span><b>0</b><small>TRÉSORS</small></div>
+              <div class="lobby-avatar">👒</div>
+            </div>
           </div>
-          <div class="lobby-bottomline"><span>⚓ GRAND LINE T'ATTEND</span><span>VERSION 0.2 · LOBBY</span></div>
+          <div class="lobby-main">
+            <aside class="lobby-rail">
+              <button class="rail-button selected" data-go="home"><span>⌂</span><small>ACCUEIL</small></button>
+              <button class="rail-button" data-go="characters"><span>♟</span><small>PERSONNAGES</small></button>
+              <button class="rail-button" data-go="chests"><span>▣</span><small>COFFRES</small></button>
+              <button class="rail-button" data-go="ranking"><span>♜</span><small>CLASSEMENT</small></button>
+              <button class="rail-button" data-go="quests"><span>✦</span><small>QUÊTES</small></button>
+            </aside>
+            <section class="character-stage">
+              <div class="stage-sun"></div><div class="stage-island island-left"></div><div class="stage-island island-right"></div>
+              <div class="stage-season">SAISON 01 <span>•</span> EAST BLUE</div>
+              <div class="stage-character">
+                <div class="character-aura"></div>
+                <div class="character-shadow"></div>
+                <div class="character-figure"><span class="figure-hat">👒</span><span class="figure-body">👕</span><span class="figure-shorts">🩳</span></div>
+                <div class="character-name">MONKEY D. LUFFY</div>
+                <div class="character-rarity">PERSONNAGE BASIQUE <span>•</span> NIVEAU 1</div>
+              </div>
+              <div class="stage-side-note"><span>TON AVENTURE</span><b>COMMENCE ICI</b><small>Choisis ton équipage et prépare-toi à prendre la mer.</small></div>
+              <div class="stage-decoration deco-one">✦</div><div class="stage-decoration deco-two">☀</div>
+            </section>
+            <aside class="lobby-right">
+              <div class="profile-card">
+                <div class="profile-card-top"><span>PERSONNAGE SÉLECTIONNÉ</span><b>01 / 06</b></div>
+                <div class="profile-name">LUFFY</div>
+                <div class="profile-level"><span>NIVEAU 1</span><b>1 / 10</b></div>
+                <div class="profile-progress"><i></i></div>
+                <div class="profile-stat"><span>TRÉSORS PERSONNELS</span><b>0</b></div>
+                <button class="profile-link" data-go="characters">VOIR LE PERSONNAGE <span>→</span></button>
+              </div>
+              <div class="lobby-event"><span class="event-kicker">ÉVÉNEMENT À VENIR</span><b>À L'ABORDAGE !</b><small>Les aventures arrivent bientôt.</small><span class="event-stamp">⚓</span></div>
+            </aside>
+          </div>
+          <div class="lobby-bottom">
+            <button class="bottom-feature" data-go="pass"><span class="bottom-feature-icon">⚑</span><span><b>PASS TRÉSOR</b><small>42 récompenses</small></span><strong>→</strong></button>
+            <div class="mode-panel"><div class="mode-label">MODE DE JEU <span>BIENTÔT</span></div><div class="mode-choice"><span>🏝️</span><b>SURVIVANT SOLO</b><small>10 JOUEURS</small></div></div>
+            <button class="play-cta" disabled><span class="play-arrow">▶</span><span><b>JOUER</b><small>BIENTÔT DISPONIBLE</small></span></button>
+          </div>
         </div>
 
         <div class="welcome-row"><div><div class="eyebrow">LE GRAND LARGE T'ATTEND</div><h1>À L'ABORDAGE<span> !</span></h1><p class="muted">Choisis ton personnage et pars à la conquête des trésors.</p></div><div class="season-card"><span>SAISON EN COURS</span><b>EAST BLUE</b><small>Une nouvelle aventure commence</small></div></div>
