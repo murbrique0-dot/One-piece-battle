@@ -108,3 +108,23 @@ document.querySelectorAll(".roster-card[data-character]").forEach(card=>card.add
 
 /* Launch screen: short branded loading before entering the lobby. */
 (()=>{const loader=document.getElementById("game-loader");if(!loader)return;const finish=()=>loader.classList.add("done");window.addEventListener("load",()=>setTimeout(finish,1450),{once:true});setTimeout(finish,2600);})();
+
+
+/* Update the rotate-phone prompt immediately after device rotation. */
+(()=> {
+  const updateOrientation = () => {
+    const isSmallScreen = Math.max(window.innerWidth, window.innerHeight) <= 1100;
+    const isPortrait = window.innerHeight > window.innerWidth;
+    document.body.classList.toggle("portrait-mode", isSmallScreen && isPortrait);
+    document.body.classList.toggle("landscape-mode", isSmallScreen && !isPortrait);
+  };
+  updateOrientation();
+  window.addEventListener("resize", updateOrientation, {passive:true});
+  window.addEventListener("orientationchange", () => setTimeout(updateOrientation, 120), {passive:true});
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", updateOrientation, {passive:true});
+  }
+  if (screen.orientation && screen.orientation.addEventListener) {
+    screen.orientation.addEventListener("change", updateOrientation);
+  }
+})();
