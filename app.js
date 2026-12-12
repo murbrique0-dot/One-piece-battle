@@ -47,3 +47,28 @@ tapButton.addEventListener("click",()=>{
   tapButton.disabled=true;tapButton.textContent="COFFRE OUVERT";
 });
 document.getElementById("reset-chest").addEventListener("click",resetChest);
+
+const characterData={
+  luffy:{name:"MONKEY D. LUFFY",short:"LUFFY",emoji:"👒",rarity:"BASIQUE",key:"basic",owned:true,level:1,treasures:0,description:"Le capitaine au chapeau de paille.",upgrade:"10 lingots + 10 points de pouvoir"},
+  usopp:{name:"USOPP",short:"USOPP",emoji:"🎯",rarity:"RARE",key:"rare",owned:false,description:"Le tireur d'élite de l'équipage.",upgrade:"À découvrir après déblocage"},
+  chopper:{name:"TONY TONY CHOPPER",short:"CHOPPER",emoji:"🦌",rarity:"RARE",key:"rare",owned:false,description:"Le médecin de l'équipage au chapeau de paille.",upgrade:"À découvrir après déblocage"},
+  nami:{name:"NAMI",short:"NAMI",emoji:"🍊",rarity:"RARE",key:"rare",owned:false,description:"La navigatrice de l'équipage.",upgrade:"À découvrir après déblocage"},
+  zoro:{name:"RORONOA ZORO",short:"ZORO",emoji:"⚔️",rarity:"MYTHIQUE",key:"mythic",owned:false,description:"Le sabreur de l'équipage au chapeau de paille.",upgrade:"À découvrir après déblocage"},
+  sanji:{name:"SANJI",short:"SANJI",emoji:"🍳",rarity:"MYTHIQUE",key:"mythic",owned:false,description:"Le cuisinier de l'équipage au chapeau de paille.",upgrade:"À découvrir après déblocage"}
+};
+function selectCharacter(id){
+  const character=characterData[id];if(!character)return;
+  document.getElementById("detail-avatar").textContent=character.emoji;
+  document.getElementById("detail-rarity").textContent=character.rarity+" · "+(character.owned?"DÉBLOQUÉ":"VERROUILLÉ");
+  document.getElementById("detail-rarity").className="tag rarity-"+character.key;
+  document.getElementById("detail-name").textContent=character.name;
+  document.getElementById("detail-description").textContent=character.description;
+  document.getElementById("detail-level").textContent=character.owned?character.level+" / 10":"—";
+  document.getElementById("detail-treasures").textContent=character.owned?character.treasures.toLocaleString("fr-FR"):"—";
+  document.getElementById("detail-status").textContent=character.owned?"DÉBLOQUÉ":"À DÉBLOQUER";
+  document.getElementById("detail-progress-label").textContent=character.owned?"NIVEAU "+character.level+" SUR 10":"PAS ENCORE DÉBLOQUÉ";
+  document.getElementById("detail-progress").style.width=character.owned?(character.level*10)+"%":"0%";
+  document.getElementById("detail-upgrade").innerHTML=character.owned?"<span>Prochaine amélioration</span><b>"+character.upgrade+"</b>":"<span>Rareté</span><b>"+character.rarity+"</b>";
+  document.querySelectorAll(".roster-card").forEach(card=>card.classList.toggle("selected",card.dataset.character===id));
+}
+document.querySelectorAll(".roster-card[data-character]").forEach(card=>card.addEventListener("click",()=>selectCharacter(card.dataset.character)));
