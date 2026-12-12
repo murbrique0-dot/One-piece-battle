@@ -142,3 +142,28 @@ document.querySelectorAll(".roster-card[data-character]").forEach(card=>card.add
   window.visualViewport?.addEventListener("resize",setAppHeight,{passive:true});
   window.visualViewport?.addEventListener("scroll",setAppHeight,{passive:true});
 })();
+
+
+/* Android Chrome fullscreen: user gesture is required to hide browser chrome. */
+(()=>{
+  const button=document.getElementById("fullscreen-toggle");
+  if(!button)return;
+  const sync=()=>{
+    const active=!!document.fullscreenElement;
+    button.textContent=active?"⤢":"⛶";
+    button.setAttribute("aria-label",active?"Quitter le plein écran":"Activer le plein écran");
+    button.title=active?"Quitter le plein écran":"Plein écran";
+  };
+  button.addEventListener("click",async()=>{
+    try{
+      if(document.fullscreenElement){await document.exitFullscreen();}
+      else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen();}
+      else {button.title="Plein écran non pris en charge par ce navigateur";}
+    }catch(error){
+      button.title="Le navigateur a refusé le plein écran. Essaie depuis Chrome.";
+    }
+    sync();
+  });
+  document.addEventListener("fullscreenchange",sync);
+  sync();
+})();
