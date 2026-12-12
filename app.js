@@ -1,10 +1,12 @@
 const navButtons = document.querySelectorAll(".nav-item");
 const pages = document.querySelectorAll(".page");
 function showPage(name){
+  document.body.classList.toggle("lobby-mode",name==="home");
   pages.forEach(p=>p.classList.toggle("active",p.id===`page-${name}`));
   navButtons.forEach(b=>b.classList.toggle("active",b.dataset.page===name));
   window.scrollTo({top:0,behavior:"smooth"});
 }
+document.body.classList.toggle("lobby-mode",document.querySelector(".page.active")?.id==="page-home");
 navButtons.forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
 
