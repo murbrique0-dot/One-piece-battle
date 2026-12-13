@@ -281,3 +281,13 @@ body.lobby-mode .lobby-screen{
   body.virtual-landscape .fullscreen-toggle{width:30px!important;height:29px!important;font-size:20px!important}
   body.virtual-landscape .install-app-toggle{width:29px!important;height:28px!important;font-size:21px!important}
 }
+
+/* Character collection layout inspired by the owned-first roster in Brawl Stars. */
+.roster-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.owned-roster{margin-bottom:26px}
+.locked-heading{margin-top:8px}
+.roster-card{min-height:142px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.roster-card.locked{filter:grayscale(1);opacity:.48;background:#17232a;border-color:rgba(160,175,180,.12)}
+.roster-card.locked>div{filter:grayscale(1)}
+.roster-card.locked b,.roster-card.locked small,.roster-card.locked .card-treasure{color:#879397}
+@media(max-width:600px){.roster-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.roster-card{min-height:112px;padding:8px 4px}.roster-card>div{font-size:34px}.roster-card b{font-size:13px}.roster-card small{font-size:7px}.roster-card .card-treasure{font-size:8px}}
